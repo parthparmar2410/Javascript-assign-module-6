@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elegant Digital Clock</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 100vh;
+        background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: white;
+      }
+
+      .clock-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        padding: 40px 60px;
+        text-align: center;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .clock-card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+      }
+
+      #clock {
+        font-size: 72px;
+        font-weight: bold;
+        letter-spacing: 4px;
+        text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff;
+        animation: pulse 1.5s infinite alternate;
+      }
+
+      @keyframes pulse {
+        from {
+          text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff;
+        }
+        to {
+          text-shadow: 0 0 20px #00f0ff, 0 0 30px #00f0ff;
+        }
+      }
+
+      @media (max-width: 500px) {
+        .clock-card {
+          padding: 30px 20px;
+        }
+
+        #clock {
+          font-size: 48px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="clock-card">
+      <div id="clock">00:00:00</div>
+    </div>
+
+    <script>
+      const updateClock = () => {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+        const seconds = String(now.getSeconds()).padStart(2, "0");
+
+        document.getElementById(
+          "clock"
+        ).textContent = `${hours}:${minutes}:${seconds}`;
+      };
+
+      updateClock();
+      setInterval(updateClock, 1000);
+    </script>
+  </body>
+</html>
